@@ -1,0 +1,25 @@
+{
+  "process": "target.exe",
+  "module": "target.exe",
+  "entries": [
+    {
+      "name": "player_hp",
+      "description": "Player Health via RIP-relative signature",
+      "kind": "aob_rip",
+      "pattern": "48 8B 05 ? ? ? ? 8B 40 10",
+      "opcode_offset": 3,
+      "instruction_length": 7,
+      "offsets": ["0x18", "0x20"],
+      "type": "int32"
+    },
+    {
+      "name": "session_tag",
+      "description": "Session Tag via static pointer chain",
+      "kind": "pointer_chain",
+      "base_rva": "0x12000",
+      "offsets": ["0x10", "0x28"],
+      "type": "string",
+      "length": 32
+    }
+  ]
+}

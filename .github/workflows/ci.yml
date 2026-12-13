@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with MinGW g++
+        shell: pwsh
+        run: .\build.ps1 -Compiler g++
+
+      - name: Run end-to-end tests
+        shell: pwsh
+        run: .\tests\run_tests.ps1
